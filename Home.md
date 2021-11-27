@@ -1,4 +1,4 @@
-``# # DUNGEON ADVENTURE
+# DUNGEON ADVENTURE
 
 ## PROGRAM PURPOSE:
 The purpose of this is assignment is for you to practice problem solving, working more on teams, working with multiple classes,
@@ -77,34 +77,32 @@ room that contains a Healing Potion. The Adventurer will pick up the potion, cha
 changing the room's potion total.
 
 ### Dungeon
-• Creates/contains a maze of Rooms
-o The maze should be randomly generated
-▪ You must incorporate an algorithm to ensure traversal of the maze from entrance to exit is possible once the
-maze has been generated. If the maze is not traversable, then generate a new one 
-o The maze should have ‘dead ends’ (places that lead no further)
-o The type of data structure you use to represent your maze is up to you
-▪ A list of lists has some advantages
-▪ A linked list of linked lists has other advantages
-▪ You could represent your maze via rooms that have references to other rooms (this would be much like a
-linked list structure but without all the basic linked list functionality which you do not need for this
-assignment)
-• Places the Entrance, the Exit, and the Pillars. NOTES: the entrance and exit are empty rooms. The Pillars cannot be at
-the entrance or the exit. No two Pillars may be in the same room.
-• (Possibly) Maintains location of the Adventurer in the Dungeon
-• Contains a _ _ str _ _ () method that builds a String containing information about the entire dungeon.
+* • Creates/contains a maze of Rooms
+* * The maze should be randomly generated
+* You must incorporate an algorithm to ensure traversal of the maze from entrance to exit is possible once the maze has been generated. If the maze is not traversable, then generate a new one 
+* * The maze should have ‘dead ends’ (places that lead no further)
+* * The type of data structure you use to represent your maze is up to you
+* A list of lists has some advantages
+* A linked list of linked lists has other advantages
+* ▪ You could represent your maze via rooms that have references to other rooms (this would be much like a
+* linked list structure but without all the basic linked list functionality which you do not need for this
+* assignment)
+* Places the Entrance, the Exit, and the Pillars. NOTES: the entrance and exit are empty rooms. The Pillars cannot be at
+* the entrance or the exit. No two Pillars may be in the same room.
+* (Possibly) Maintains location of the Adventurer in the Dungeon
+* Contains a _ _ str _ _ () method that builds a String containing information about the entire dungeon.
 
 ### DungeonAdventure
-• Contains the main logic for playing the game
-• Introduces the game describing what the game is about and how to play
-• Creates a Dungeon Object and a Adventurer Object
-• Obtains the name of the adventurer from the user
-• Does the following repetitively:
-o Prints the current room (this is based on the Adventurer's current location)
-o Determines the Adventurer's options (Move, Use a Potion)
-o Continues this process until the Adventurer wins or dies
-o NOTE: Include a hidden menu option for testing that prints out the entire Dungeon -- specify what the menu option
-is in your documentation for the DungeonAdventure class
-• At the conclusion of the game, display the entire Dungeon
+* Contains the main logic for playing the game
+* Introduces the game describing what the game is about and how to play
+* Creates a Dungeon Object and a Adventurer Object
+* Obtains the name of the adventurer from the user
+* Does the following repetitively:
+* *  Prints the current room (this is based on the Adventurer's current location)
+* * Determines the Adventurer's options (Move, Use a Potion)
+* * Continues this process until the Adventurer wins or dies
+* * NOTE: Include a hidden menu option for testing that prints out the entire Dungeon -- specify what the menu option is in your documentation for the DungeonAdventure class
+* At the conclusion of the game, display the entire Dungeon
 
 ## WORKING AS A TEAM:
 You will turn in one assignment per team with readme.txt containing a DETAILED account of each team member's contribution. There is enough
@@ -114,17 +112,18 @@ Extra credit (up to 10%) MAY be given for additional features, originality, crea
 Extra credit GUI (up to 10%): You can earn an additional 10% for utilizing a GUI interface for your program.
 
 ## TO TURN IN:
-• All zip file named based on the team member last names
-• All Python source files (PyCharm project folder is fine, too)
-• A UML class diagram that represents the classes in your solution (and their relations to one-another)
-• Output captures (or tests) that show
-• Maze generation works (generates a passable maze, if impassable maze is generated then a new maze is generated)
-• Example of losing game
-• Example of winning game
-• NOTE: for these tests you can (should?) make your maze smaller to test things more easily.
-• Readme.txt that describes
-• what work each person did
-• estimate of time spent on project
-• any shortcomings the project has
-• any other information you might think is useful for grading
+* All zip file named based on the team member last names
+* All Python source files (PyCharm project folder is fine, too)
+* A UML class diagram that represents the classes in your solution (and their relations to one-another)
+* Output captures (or tests) that show
+* Maze generation works (generates a passable maze, if impassable maze is generated then a new maze is generated)
+* Example of losing game
+* Example of winning game
+* NOTE: for these tests you can (should?) make your maze smaller to test things more easily.
+* * Readme.txt that describes
+* * what work each person did
+* * estimate of time spent on project
+* * any shortcomings the project has
+* * any other information you might think is useful for grading
+
 Have fun! Both of your instructors (Kevin and Tom) look forward to playing your game!
