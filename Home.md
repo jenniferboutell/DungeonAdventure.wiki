@@ -29,9 +29,8 @@ o * * (Possibly a) Healing Potion - heals 5-15 hit points (this amount will be r
 * * (each of these are independent of one another)
 * * o Vision Potion - can be used to allow user to see eight rooms surrounding current room as well as current room
 * * (location in maze may cause less than 8 to be displayed)
-• * Must contain a _ _ str _ _ () method that builds a 2D Graphical representation of the room (NOTE: you may use any
-* graphical components that you wish). The (command line) representation is as follows:
- * - * 
+* Must contain a _ _ str _ _ () method that builds a 2D Graphical representation of the room (NOTE: you may use any graphical components that you wish). The (command line) representation is as follows:
+` * - * `
 * * will represent a north/south door (the - represents the door). If the room is on a boundary of the maze (upper
 * * or lower), then that will be represented with ***
 * * o East/west doors will be represented in a similar fashion with the door being the | character as opposed to a -.
