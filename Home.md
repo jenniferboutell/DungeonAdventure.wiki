@@ -1,4 +1,4 @@
-# # DUNGEON ADVENTURE
+``# # DUNGEON ADVENTURE
 
 ## PROGRAM PURPOSE:
 The purpose of this is assignment is for you to practice problem solving, working more on teams, working with multiple classes,
@@ -46,29 +46,30 @@ o * * (Possibly a) Healing Potion - heals 5-15 hit points (this amount will be r
 * <space> - Empty Room
 * A, E, I, P - Pillars
 Example: Room 1,1 might look like
-* - *
-| P |
-* - *
+`* - *`
+`| P |`
+`* - *`
 Room 0,0 might look like
-* * *
-* E |
-* - *
+`* * *`
+`* E |`
+`* - *`
 
 ### Adventurer.java
-• Has a name
-• Contains at least the following:
-o Hit Points - initially set to 75 - 100 upon creation (randomly generate - you can change the range)
-o The number of Healing Potions
-o The number of Vision Potions
-o The which Pillars found
-• Ability to move in Dungeon (you might decide to place this behavior elsewhere)
-• Increases or decreases the Hit Points accordingly
-• Contains a _ _ str _ _ () method that builds a String containing:
-o Name
-o Hit Points
-o Total Healing Potions
-o Total Vision Potions
-o List of Pillars Pieces Found
+* Has a name
+* Contains at least the following:
+* * Hit Points - initially set to 75 - 100 upon creation (randomly generate - you can change the range)
+* *  The number of Healing Potions
+* *  The number of Vision Potions
+* *  The which Pillars found
+* * Ability to move in Dungeon (you might decide to place this behavior elsewhere)
+* * Increases or decreases the Hit Points accordingly
+* * Contains`` a _ _ str _ _ () method that builds a String containing:
+* * Name
+* * Hit Points
+* * Total Healing Potions
+* * Total Vision Potions
+* * List of Pillars Pieces Found
+
 NOTE: The Adventurer and the Dungeon will need to interact. When the Adventurer walks into a room if there is a potion in
 the room, the Adventurer automatically picks up the potion. Likewise if there is a pit in the room, the Adventurer automatically
 falls in the pit and takes a Hit Point loss. These changes obviously affect the room. For example, the Adventurer walks into a
