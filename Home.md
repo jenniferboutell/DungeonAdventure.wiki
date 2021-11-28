@@ -1,5 +1,7 @@
 # DUNGEON ADVENTURE
 
+[Original description from Canvas](https://github.com/jenniferboutell/DungeonAdventure/blob/main/DungeonAdventure_guide.pdf)
+
 ## PROGRAM PURPOSE:
 
 The purpose of this is assignment is for you to practice problem solving, working more on teams, working with multiple classes,
