@@ -34,13 +34,13 @@ Contains the following items/behaviors:
 * (Possibly a) Pillar of OO - four pillars in game and they will never be in the same room
 * Doors - in each of the four compass directions (N, S, E, W)
 
-10% possibility (this is a constant that you can modify) room will contain a healing potion, vision potion, and pit
+10% possibility room will contain a healing potion, vision potion, and pit
 * NOTE: Each of these are independent of one another
+* Percentage is a constant that you can modify
 
 Vision Potion
-* Can be used to allow user to see eight rooms surrounding current room as well as current room
+* Can be used to allow user to see the (up to) eight rooms immediately surrounding current room.
 * Location in maze may cause less than 8 to be displayed, i.e. against edge.
-* **??? Typo in instructions**: "current room as well as current room"...
 
 Must contain a `__str__()` method that builds a 2D graphical representation of the room
 * NOTE: you may use any graphical components that you wish.
@@ -52,7 +52,7 @@ Must contain a `__str__()` method that builds a 2D graphical representation of t
 will represent a north/south door (the `-` (dash) represents the door). 
 
 If the room is on a boundary of the maze (upper or lower), then that will be represented with
-`***`
+`* * *`
 
 East/west doors will be represented in a similar fashion with the door being the `|` (pipe) character as opposed to a `-` (dash).
 
@@ -108,14 +108,15 @@ The Adventurer and the Dungeon will need to interact:
 
 Creates/contains a maze of Rooms
 * Should be randomly generated
-* Must incorporate an algorithm to ensure traversal of the maze from entrance to exit is possible once the maze has been generated. If the maze is not traversable, then generate a new one 
+* Must incorporate an algorithm to ensure traversal of the maze from entrance to exit is possible once the maze has been generated.
+  * If the maze is not traversable, then generate a new one.
 * Should have ‘dead ends’ (places that lead no further)
 
 The type of data structure used to represent your maze is up to you
 * A list of lists has some advantages
 * A linked list of linked lists has other advantages
 * You could represent your maze via rooms that have references to other rooms
-  * This would be much like a linked list structure, but without all the basic linked list functionality, which you do not need for this assignment
+  * This would be much like a linked list structure, but without all the basic linked list functionality (insert, delete, search), which you do not need for this assignment
 
 Places the Entrance, the Exit, and the Pillars.
 * The entrance and exit are empty rooms. 
