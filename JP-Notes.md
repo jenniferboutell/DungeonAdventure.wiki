@@ -36,7 +36,7 @@ Consider the following _logical_ breakdown:
   - Versus: map X or Y coord can go negative, which conflicts with syntactical
     requirement of 0-based indexing into arrays and (quasi-array) lists.
 
-However... *see the K.I.S.S. portion of the hierarchy discussion below* which eliminates much of the structural complexity described above.
+However... **see the K.I.S.S. portion of the hierarchy discussion below** which eliminates much of the structural complexity described above.
 
 ## Impassable rooms
 
@@ -62,7 +62,8 @@ May benefit by additional classes, due to the following:
 - The collection of rooms is assumed to be a simple rectangle, i.e. a grid.
   - Not a stated requirement of assignment, but more difficult without it.
   - Operations against a grid of cells naturally forms a logical subset.
-- Could make usable functionality available sooner, and thus better facilitate task delegation among team. *Blocking is our enemy!*
+- Could make usable functionality available sooner, and thus better facilitate task delegation among team.
+  - **Blocking is our enemy!**
 - Proposal:
   - `Room`
   - `Grid` - rectangular collection of Rooms.
@@ -74,7 +75,7 @@ May benefit by additional classes, due to the following:
 
 ## K.I.S.S. ("Keep It Simple, Stupid!")
 
-- OTOH... we need to just Get This Done.
+- OTOH... we need to just **Get This Done.**
   - If a certain piece of state info resides in a class other than to which it logically belongs,
     but it more easily gets the job done there, then maybe just take the path of least resistance?
 - For example:
