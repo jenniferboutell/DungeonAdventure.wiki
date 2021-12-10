@@ -1,6 +1,6 @@
 # Requirement clarifications
 
-## Alternate paths
+## Loops and islands
 
 The definition of a "standard" maze precludes loops/islands within the the graph.
 
@@ -10,12 +10,17 @@ A: ([per Tom](https://uwtgc-sde2021-2022.slack.com/archives/C02FT10SA2Y/p1638806
   _"Loops or islands are fine. I merely wanted you to work on something to generate some kind of a maze
   and perhaps incorporate some of the things you learned in 501 as part of that process."_
 
+If part of a loop overlaps with entrance-to-exit path, this creates effectively an alternate path.
+
+Whereas a loop that is contained within a single offshoot from traversable path is more easily ignored.
+
 ## Entrance position
 
 Q: Okay for entrance to always be at (0,0) of dungeon's full grid?
 
 A: ...?
 
+Consider the following _logical_ breakdown:
 - Adventurer has a map of visited rooms, which is a subset of dungeon's full grid.
 - Assume adventurer does not know in advance:
   - Dimensions of dungeon's grid.
@@ -30,6 +35,8 @@ A: ...?
   - As map expands, its range of coords remain >= 0 in both axes.
   - Versus: map X or Y coord can go negative, which conflicts with syntactical
     requirement of 0-based indexing into arrays and (quasi-array) lists.
+
+However... *see the K.I.S.S. portion of the hierarchy discussion below* which eliminates much of the structural complexity described above.
 
 ## Impassable rooms
 
@@ -46,15 +53,16 @@ A: ...?
   - `Dungeon` - collection of rooms, also describes the maze
   - `DungeonAdventure` - essentially, the game; glues together Adventurer and Dungeon
 
-- However, the above may benefit by additional classes, due to the following:
-  - Multiple views of rooms needed:
-    1. full dungeon/maze, i.e. all rooms.
-    2. only visited/seen subset of rooms.
-  - The collection of rooms is assumed to be a simple rectangle, i.e. a grid.
-    - Not a stated requirement of assignment, but more difficult without it.
-    - Operations against a grid of cells naturally forms a logical subset.
-  - A more granular approach could get make usable functionality available sooner,
-    and thus better facilitate task delegation among team. Blocking is our enemy.
+## More Granular?
+
+May benefit by additional classes, due to the following:
+- Multiple views of rooms needed:
+  1. full dungeon/maze, i.e. all rooms.
+  2. only visited/seen subset of rooms.
+- The collection of rooms is assumed to be a simple rectangle, i.e. a grid.
+  - Not a stated requirement of assignment, but more difficult without it.
+  - Operations against a grid of cells naturally forms a logical subset.
+- Could make usable functionality available sooner, and thus better facilitate task delegation among team. *Blocking is our enemy!*
 - Proposal:
   - `Room`
   - `Grid` - rectangular collection of Rooms.
@@ -64,15 +72,17 @@ A: ...?
     - Subset updates as Rooms visited and visibility potions used.
     - Rendering omits/obscures contents of Rooms seen via potion, but not yet visited.
 
+## K.I.S.S. ("Keep It Simple, Stupid!")
+
 - OTOH... we need to just Get This Done.
   - If a certain piece of state info resides in a class other than to which it logically belongs,
     but it more easily gets the job done there, then maybe just take the path of least resistance?
-  - For example:
-    - `Dungeon` implements traversal itself, tracks position of `Adventurer`.
-    - `Room` tracks whether `Adventurer` has visited and/or seen via potion.
-  - Minimize "cross-talk" among classes
-    - If position and traversal are instead implemented in `Adventurer`,
-      then `Adventurer` will need to query `Room` and/or `Dungeon`.
+- For example:
+  - `Dungeon` implements traversal itself, tracks position of `Adventurer`.
+  - `Room` tracks whether `Adventurer` has visited and/or seen via potion.
+- Minimize "cross-talk" among classes
+  - If position and traversal are instead implemented in `Adventurer`,
+    then `Adventurer` will need to query `Room` and/or `Dungeon`.
 
 # Maze generation
 
