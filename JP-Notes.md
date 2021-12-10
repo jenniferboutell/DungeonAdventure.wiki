@@ -6,9 +6,9 @@ The definition of a "standard" maze precludes loops/islands within the the graph
 
 Q: Is this restriction in effect for our assignment?
 
-A: ([per Tom](https://uwtgc-sde2021-2022.slack.com/archives/C02FT10SA2Y/p1638806411138600)) "Loops or islands are fine.
-I merely wanted you to work on something to generate some kind of a maze and
-perhaps incorporate some of the things you learned in 501 as part of that process."
+A: ([per Tom](https://uwtgc-sde2021-2022.slack.com/archives/C02FT10SA2Y/p1638806411138600)):
+  _"Loops or islands are fine. I merely wanted you to work on something to generate some kind of a maze
+  and perhaps incorporate some of the things you learned in 501 as part of that process."_
 
 ## Entrance position
 
@@ -53,9 +53,8 @@ A: ...?
   - The collection of rooms is assumed to be a simple rectangle, i.e. a grid.
     - Not a stated requirement of assignment, but more difficult without it.
     - Operations against a grid of cells naturally forms a logical subset.
-  - From perspective of project tasks breakdown and delegation, would benefit
-    from a more granular approach that can get something functional available
-    sooner rather than later, and thus mitigate anyone being blocked.
+  - A more granular approach could get make usable functionality available sooner,
+    and thus better facilitate task delegation among team. Blocking is our enemy.
 - Proposal:
   - `Room`
   - `Grid` - rectangular collection of Rooms.
@@ -65,13 +64,15 @@ A: ...?
     - Subset updates as Rooms visited and visibility potions used.
     - Rendering omits/obscures contents of Rooms seen via potion, but not yet visited.
 
-- OTOH, we need to just Get This Done.
+- OTOH... we need to just Get This Done.
   - If a certain piece of state info resides in a class other than to which it logically belongs,
     but it more easily gets the job done there, then maybe just take the path of least resistance?
   - For example:
-    - Dungeon tracks position of Adventurer
-    - Room tracks whether Adventurer has visited and/or seen via potion
+    - `Dungeon` implements traversal itself, tracks position of `Adventurer`.
+    - `Room` tracks whether `Adventurer` has visited and/or seen via potion.
   - Minimize "cross-talk" among classes
+    - If position and traversal are instead implemented in `Adventurer`,
+      then `Adventurer` will need to query `Room` and/or `Dungeon`.
 
 # Maze generation
 
