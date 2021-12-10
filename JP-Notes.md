@@ -38,6 +38,41 @@ A: ...?
   - May span multiple rooms (grid cells), but door through collective perimeter.
 - Contrast: dead-end room, which has single door.
 
+# Room collection hierarchy
+
+- As originally imagined, our set of classes consisted only of the following:
+  - `Adventurer`
+  - `Room`
+  - `Dungeon` - collection of rooms, also describes the maze
+  - `DungeonAdventure` - essentially, the game; glues together Adventurer and Dungeon
+
+- However, the above may benefit by additional classes, due to the following:
+  - Multiple views of rooms needed:
+    1. full dungeon/maze, i.e. all rooms.
+    2. only visited/seen subset of rooms.
+  - The collection of rooms is assumed to be a simple rectangle, i.e. a grid.
+    - Not a stated requirement of assignment, but more difficult without it.
+    - Operations against a grid of cells naturally forms a logical subset.
+  - From perspective of project tasks breakdown and delegation, would benefit
+    from a more granular approach that can get something functional available
+    sooner rather than later, and thus mitigate anyone being blocked.
+- Proposal:
+  - `Room`
+  - `Grid` - rectangular collection of Rooms.
+  - `Dungeon` - refers to full Grid, also defines maze.
+    - Tracks items in rooms: pillars, pits, potions... (grues?)
+  - `Map` - irregularly shaped contiguous subset of Grid.
+    - Subset updates as Rooms visited and visibility potions used.
+    - Rendering omits/obscures contents of Rooms seen via potion, but not yet visited.
+
+- OTOH, we need to just Get This Done.
+  - If a certain piece of state info resides in a class other than to which it logically belongs,
+    but it more easily gets the job done there, then maybe just take the path of least resistance?
+  - For example:
+    - Dungeon tracks position of Adventurer
+    - Room tracks whether Adventurer has visited and/or seen via potion
+  - Minimize "cross-talk" among classes
+
 # Maze generation
 
 - Lots and lots of algorithms:
