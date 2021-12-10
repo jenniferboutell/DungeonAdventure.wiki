@@ -67,14 +67,18 @@ In the center of the room you will display a letter that represents what the roo
 * `A`, `E`, `I`, `P` - Pillars
 
 Example: Room 1,1 might look like
-`* - *`
-`| P |`
-`* - *`
+```
+* - *
+| P |
+* - *
+```
 
-Room 0,0 might look like
-`* * *`
-`* E |`
-`* - *`
+Room 0,0 might look like: 
+```
+* * *
+* E |
+* - *
+```
 
 ### Adventurer
 
