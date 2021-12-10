@@ -33,14 +33,12 @@ Contains the following items/behaviors:
 * (Possibly an) Exit - only one room will have an exit and the room that contains the exit will contain NOTHING else
 * (Possibly a) Pillar of OO - four pillars in game and they will never be in the same room
 * Doors - in each of the four compass directions (N, S, E, W)
+* (Possibly a) Vision Potion - can be used to allow user to see the (up to) eight rooms immediately surrounding current room.
+  * Location in maze may cause less than 8 to be displayed, i.e. against edge.
 
 10% possibility room will contain a healing potion, vision potion, and pit
 * NOTE: Each of these are independent of one another
 * Percentage is a constant that you can modify
-
-Vision Potion
-* Can be used to allow user to see the (up to) eight rooms immediately surrounding current room.
-* Location in maze may cause less than 8 to be displayed, i.e. against edge.
 
 Must contain a `__str__()` method that builds a 2D graphical representation of the room
 * NOTE: you may use any graphical components that you wish.
@@ -48,22 +46,19 @@ Must contain a `__str__()` method that builds a 2D graphical representation of t
 
 ### Room text-based representation
 
-` * - * `
-will represent a north/south door (the `-` (dash) represents the door). 
+Walls:
+* ` * - * ` - north/south with a door; the `-` (dash) represents the door. 
+* `* * *` - on a boundary of the maze (upper or lower).
+* East/west doors will be represented in a similar fashion with the door being the `|` (pipe) character as opposed to a `-` (dash).
 
-If the room is on a boundary of the maze (upper or lower), then that will be represented with
-`* * *`
-
-East/west doors will be represented in a similar fashion with the door being the `|` (pipe) character as opposed to a `-` (dash).
-
-In the center of the room you will display a letter that represents what the room contains. Here are the letters to use and what they represent:
+In the center of the room you will display a (single) letter that represents what the room contains:
 * `M` - Multiple Items
 * `X` - Pit
-* `i` - Entrance (In)
-* `O` - Exit (Out)
+* `i` - Entrance (into maze)
+* `O` - Exit (out of maze)
 * `V` - Vision Potion
 * `H` - Healing Potion
-* `<space>` - Empty Room
+* _(space)_ - Empty Room
 * `A`, `E`, `I`, `P` - Pillars
 
 Example: Room 1,1 might look like
