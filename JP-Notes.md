@@ -87,10 +87,21 @@ May benefit by additional classes, due to the following:
 
 # Maze generation
 
-- Lots and lots of algorithms:
-  https://en.wikipedia.org/wiki/Maze_generation_algorithm
+Lots and lots of algorithms:
 
-## Recursive
+https://en.wikipedia.org/wiki/Maze_generation_algorithm
+
+## Randomized DFS
+
+https://en.wikipedia.org/wiki/Maze_generation_algorithm#Iterative_implementation
+
+- Looks simple to implement.
+- Beyond certain grid size, must use iterative approach rather than recursive to avoid stack overflow.
+- Produces a nice looking maze.
+
+## Recursive Division
+
+https://en.wikipedia.org/wiki/Maze_generation_algorithm#Recursive_division_method
 
 - Looks simple to implement, has perfect efficiency.
 - Produces a large proportion of rooms w/ 3 or 4 doors.
