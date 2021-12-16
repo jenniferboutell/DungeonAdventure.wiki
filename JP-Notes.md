@@ -53,7 +53,7 @@ However... **see the K.I.S.S. portion of the hierarchy discussion below** which 
   - `Dungeon` - collection of rooms, also describes the maze
   - `DungeonAdventure` - essentially, the game; glues together Adventurer and Dungeon
 
-## More Granular?
+## More granular?
 
 May benefit by additional classes, due to the following:
 - Multiple views of rooms needed:
@@ -91,21 +91,23 @@ Lots and lots of algorithms:
 
 https://en.wikipedia.org/wiki/Maze_generation_algorithm
 
+Many produce results that are not aesthetically pleasing.
+But aesthetics are not a stated goal of the assignment.
+
 ## Randomized DFS
 
 https://en.wikipedia.org/wiki/Maze_generation_algorithm#Iterative_implementation
 
 - Looks simple to implement.
 - Beyond certain grid size, must use iterative approach rather than recursive to avoid stack overflow.
-- Produces a nice looking maze.
+- Result has low branching, long passages.
 
 ## Recursive Division
 
 https://en.wikipedia.org/wiki/Maze_generation_algorithm#Recursive_division_method
 
 - Looks simple to implement, has perfect efficiency.
-- Produces a large proportion of rooms w/ 3 or 4 doors.
-  - ...which is fine, from assignment perspective, but not aesthetically pleasing.
+- Result has very high branching, of which large proportion of rooms have 3 or 4 doors.
 - May not support pre-seeded impassable areas w/o some additional logic.
   - Likely easier to instead convert dead-ends into impassable rooms,
     subsequent to maze generation.
